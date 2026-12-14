@@ -1,14 +1,72 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
 [project]
 name = "port-manager-mcp"
-version = "0.1.0"
-description = "Add your description here"
+version = "0.2.0"
+description = "Model Context Protocol (MCP) server for inspecting local network ports and safely managing occupying processes."
 readme = "README.md"
+license = { text = "MIT" }
 requires-python = ">=3.10"
+keywords = [
+    "mcp",
+    "model-context-protocol",
+    "ports",
+    "networking",
+    "psutil",
+    "process-manager",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Typing :: Typed",
+]
 dependencies = [
-    "mcp[cli]>=1.27.2",
-    "psutil>=7.2.2",
+    "mcp[cli]>=2.0.0,<3.0.0",
+    "psutil>=7.0.0,<8.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "mypy>=1.14.0",
+    "pytest>=8.0.0",
+    "pytest-cov>=5.0.0",
+    "ruff>=0.9.0",
+    "types-psutil>=7.0.0",
 ]
 
 [project.scripts]
-port-manager-mcp = "main:main"
+port-manager-mcp = "port_manager_mcp.cli:main"
 
+[project.urls]
+Homepage = "https://github.com/arman1o1/port-manager-mcp"
+Repository = "https://github.com/arman1o1/port-manager-mcp"
+Issues = "https://github.com/arman1o1/port-manager-mcp/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/port_manager_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+mypy_path = "src"
+packages = ["port_manager_mcp"]
